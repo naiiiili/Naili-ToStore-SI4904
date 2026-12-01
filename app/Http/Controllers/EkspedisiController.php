@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Ekspedisi;
@@ -20,7 +21,7 @@ class EkspedisiController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama_ekspedisi' => 'required|string|max:100',
             'layanan' => 'required|in:Reguler,Express',
             'zona' => 'required|in:Jawa,Bali,Luar Jawa',
@@ -28,7 +29,7 @@ class EkspedisiController extends Controller
             'estimasi' => 'required|string|max:50',
         ]);
 
-        Ekspedisi::create($request->all());
+        Ekspedisi::create($validated);
 
         return redirect()->route('ekspedisi.index')
             ->with('success', 'Data ekspedisi berhasil ditambahkan.');
@@ -46,7 +47,7 @@ class EkspedisiController extends Controller
 
     public function update(Request $request, Ekspedisi $ekspedisi)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama_ekspedisi' => 'required|string|max:100',
             'layanan' => 'required|in:Reguler,Express',
             'zona' => 'required|in:Jawa,Bali,Luar Jawa',
@@ -54,7 +55,7 @@ class EkspedisiController extends Controller
             'estimasi' => 'required|string|max:50',
         ]);
 
-        $ekspedisi->update($request->all());
+        $ekspedisi->update($validated);
 
         return redirect()->route('ekspedisi.index')
             ->with('success', 'Data ekspedisi berhasil diperbarui.');
@@ -66,5 +67,17 @@ class EkspedisiController extends Controller
 
         return redirect()->route('ekspedisi.index')
             ->with('success', 'Data ekspedisi berhasil dihapus.');
+    }
+
+    public function customerIndex()
+    {
+        $data = Ekspedisi::latest()->paginate(10);
+
+        return view('customer.ekspedisi.index', compact('data'));
+    }
+
+    public function customerShow(Ekspedisi $ekspedisi)
+    {
+        return view('customer.ekspedisi.show', compact('ekspedisi'));
     }
 }

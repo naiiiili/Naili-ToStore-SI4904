@@ -12,15 +12,19 @@
 
     <div class="navbar">
         <h2>ToStore</h2>
-        <span>Admin Dashboard</span>
+
+        <div style="display: flex; align-items: center; gap: 25px;">
+            <span>Admin Dashboard</span>
+            <a href="{{ route('ekspedisi.index') }}" style="color: white; text-decoration: none;">Data Ekspedisi</a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn-delete">Logout</button>
+            </form>
+        </div>
     </div>
 
     <div class="container">
-        <aside class="sidebar">
-            <h3>Menu</h3>
-            <a href="{{ route('ekspedisi.index') }}">Data Ekspedisi</a>
-        </aside>
-
         <main class="content">
             @if (session('success'))
                 <div class="alert-success">
